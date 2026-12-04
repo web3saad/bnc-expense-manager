@@ -4,7 +4,7 @@
 Environment:
   BNC_PASSCODE  shared passcode the partners type in (required)
   BNC_ORIGIN    exact site origin allowed by CORS, e.g. https://bnc.example.com
-  BNC_DB        database file   (default /var/lib/bnc/bnc.db)
+  BNC_DB        database file   (default /var/lib/bnc-accounts/bnc.db)
   BNC_HOST      bind address    (default 127.0.0.1)
   BNC_PORT      bind port       (default 8787)
 """
@@ -18,7 +18,7 @@ import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-DB_PATH = os.environ.get("BNC_DB", "/var/lib/bnc/bnc.db")
+DB_PATH = os.environ.get("BNC_DB", "/var/lib/bnc-accounts/bnc.db")
 PASSCODE = os.environ.get("BNC_PASSCODE", "")
 ORIGIN = os.environ.get("BNC_ORIGIN", "").rstrip("/")
 HOST = os.environ.get("BNC_HOST", "127.0.0.1")
