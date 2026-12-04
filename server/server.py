@@ -231,8 +231,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    if len(PASSCODE) < 6:
-        sys.exit("Set BNC_PASSCODE (at least 6 characters) before starting.")
+    if len(PASSCODE) < 4:
+        sys.exit("Set BNC_PASSCODE (at least 4 characters) before starting.")
     init_db()
     print(f"BNC API listening on {HOST}:{PORT}, database {DB_PATH}", flush=True)
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()

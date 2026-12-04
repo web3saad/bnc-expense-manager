@@ -69,21 +69,6 @@
     PARTNERS.forEach((n) => { const x = p[n]; x.balance = x.paid - x.received - share + x.sent - x.got; });
     return { exp, inc, net, share, p };
   }
-  function settlements(p) {
-    const cred = [], debt = [];
-    PARTNERS.forEach((n) => { const b = Math.round(p[n].balance * 100) / 100; if (b > 0.009) cred.push({ n, b }); else if (b < -0.009) debt.push({ n, b: -b }); });
-    cred.sort((a, b) => b.b - a.b); debt.sort((a, b) => b.b - a.b);
-    const out = []; let i = 0, j = 0;
-    while (i < debt.length && j < cred.length) {
-      const amt = Math.min(debt[i].b, cred[j].b);
-      out.push({ from: debt[i].n, to: cred[j].n, amt: Math.round(amt * 100) / 100 });
-      debt[i].b -= amt; cred[j].b -= amt;
-      if (debt[i].b < 0.01) i++;
-      if (cred[j].b < 0.01) j++;
-    }
-    return out;
-  }
-
   // ---------- Rendering ----------
   const chip = (n) => { const s = el("span", "chip"); const d = el("span", "dot"); d.style.setProperty("--c", COLOR[n]); s.append(d, el("span", null, n)); return s; };
 
@@ -93,18 +78,6 @@
     $("tNetL").textContent = c.net >= 0 ? "Net loss" : "Net profit";
     $("tNet").textContent = inr(Math.abs(c.net)); $("tShare").textContent = inr(Math.abs(c.share));
     if (document.activeElement !== $("rate")) $("rate").value = state.rate;
-
-    const sw = $("settle"); sw.replaceChildren();
-    const s = settlements(c.p);
-    if (!state.loaded) sw.append(el("div", "ok muted", "Loading…"));
-    else if (!state.entries.length) sw.append(el("div", "ok muted", "No entries yet"));
-    else if (!s.length) sw.append(el("div", "ok", "✓ Everyone is even"));
-    else s.forEach((t) => {
-      const r = el("div", "srow"), l = el("div", "sline");
-      l.append(chip(t.from), el("span", "verb", "pays"), chip(t.to));
-      r.append(l, el("span", "samt num", inr(t.amt)));
-      sw.append(r);
-    });
 
     const pw = $("partners"); pw.replaceChildren();
     PARTNERS.forEach((n) => {
