@@ -1,0 +1,4 @@
+server/seed.json
+server/bnc.env
+*.db
+.DS_Store

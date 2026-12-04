@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>BNC Solutions Accounts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- Passcode screen -->
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="login-card">
+    <div class="logo">BNC</div>
+    <h1>BNC Solutions</h1>
+    <p class="muted">Enter the partners' passcode to open the accounts.</p>
+    <input id="passcode" type="password" autocomplete="current-password" placeholder="Passcode" aria-label="Passcode">
+    <button class="btn" type="submit">Open</button>
+    <p id="loginMsg" class="msg err" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <div class="brand"><span class="logo sm">BNC</span><span>Solutions Accounts</span></div>
+      <nav class="tabs" aria-label="Pages">
+        <a href="#home" data-view="home">Overview</a>
+        <a href="#add" data-view="add">+ Add</a>
+        <a href="#entries" data-view="entries">Entries</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div id="banner" class="banner" hidden></div>
+
+    <!-- PAGE 1: Overview -->
+    <section id="view-home" class="view" hidden>
+      <div class="hero">
+        <div class="label">To settle up</div>
+        <div id="settle"></div>
+      </div>
+
+      <h2>Partners</h2>
+      <div class="partners" id="partners"></div>
+
+      <h2>Totals</h2>
+      <div class="stats">
+        <div><span class="l">Expenses</span><span class="v num" id="tExp">—</span></div>
+        <div><span class="l">Income</span><span class="v num" id="tInc">—</span></div>
+        <div><span class="l" id="tNetL">Net loss</span><span class="v num" id="tNet">—</span></div>
+        <div><span class="l">Each partner's share</span><span class="v num" id="tShare">—</span></div>
+      </div>
+
+      <div class="rate">
+        <label for="rate">AED to rupee rate</label>
+        <div class="rate-row">
+          <span class="muted">1 AED = ₹</span>
+          <input id="rate" type="number" step="0.01" min="0" inputmode="decimal">
+          <button class="btn ghost small" id="rateSave" type="button">Save</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Add / edit -->
+    <section id="view-add" class="view" hidden>
+      <h2 id="formTitle" class="big">New entry</h2>
+      <form class="card form" id="form" novalidate>
+        <div class="seg" role="group" aria-label="Entry type">
+          <button type="button" data-type="expense" aria-pressed="true">Expense</button>
+          <button type="button" data-type="income" aria-pressed="false">Income</button>
+          <button type="button" data-type="payment" aria-pressed="false">Partner payment</button>
+        </div>
+
+        <label for="amount">Amount
+          <div class="amt">
+            <input id="amount" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00">
+            <select id="currency" aria-label="Currency"><option value="INR">₹ INR</option><option value="AED">AED</option></select>
+          </div>
+          <span class="hint" id="amtHint"></span>
+        </label>
+
+        <label for="title"><span id="titleLbl">What was it for?</span>
+          <input id="title" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Printing – 4th order"></label>
+
+        <div class="lbl"><span id="byLbl">Paid by</span><div class="pick" id="byPick"></div></div>
+        <div class="lbl" id="toWrap" hidden><span>Paid to</span><div class="pick" id="toPick"></div></div>
+
+        <label for="date">Date<input id="date" type="date"></label>
+
+        <p id="formMsg" class="msg" role="status"></p>
+        <div class="actions">
+          <button class="btn" type="submit" id="submitBtn">Add expense</button>
+          <button class="btn ghost" type="button" id="cancelBtn" hidden>Cancel</button>
+          <button class="btn danger" type="button" id="deleteBtn" hidden>Delete</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- PAGE 3: Entries -->
+    <section id="view-entries" class="view" hidden>
+      <div class="row-head">
+        <h2 class="big">All entries</h2>
+        <div class="chips" role="group" aria-label="Filter entries">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="expense" aria-pressed="false">Expenses</button>
+          <button type="button" data-f="income" aria-pressed="false">Income</button>
+          <button type="button" data-f="payment" aria-pressed="false">Payments</button>
+        </div>
+      </div>
+      <div class="card list" id="ledger"></div>
+      <p class="muted small">Tap an entry to edit or delete it.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</div>
+
+</body>
+</html>

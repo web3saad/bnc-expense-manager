@@ -1,0 +1,5 @@
+# Gives the API a free HTTPS certificate automatically.
+# Replace with your own sub-domain (its DNS A record must point at the VPS).
+api.yourdomain.com {
+	reverse_proxy 127.0.0.1:8787
+}
